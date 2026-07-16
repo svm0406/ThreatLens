@@ -27,7 +27,7 @@ ThreatLens is a hands-on intrusion detection lab built from scratch to develop p
 ![Verification](Readme_Verificationcarbon.png)
  
 #### Key Commands
-![Commands](Keycommands.png)
+![Commands](keycommands.png)
 
 At the end of Phase 1, Suricata is actively monitoring the sensor's network interface with 52,000+ detection signatures loaded.
 
