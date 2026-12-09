@@ -8,8 +8,8 @@ ThreatLens is a hands-on intrusion detection lab built from scratch to develop p
 | Phase | Focus | Status |
 |-------|-------------|--------|
 | 1] Detection Infrastructure | Stand up an isolated Ubuntu sensor VM running Suricata | ✅ Complete |
-| 2] Attack Simulation | Deploy a vulnerable target + attacker VM, generate real attack traffic | 🔄 In Progress |
-| 3]  Analysis & Documentation | Correlate Suricata alerts with raw packet captures, write findings | ⏳ Upcoming |
+| 2] Attack Simulation | Deploy a vulnerable target + attacker VM, generate real attack traffic | ✅ Complete |
+| 3]  Analysis & Documentation | Correlate Suricata alerts with raw packet captures, write findings | 🔄 In Progress |
 
 ### Phase 1 - Detection Infrastucture🕵️
 **Goal:** One isolated VM with Suricata installed, loaded with a real detection ruleset, and confirmed running as a service.
