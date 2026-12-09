@@ -58,7 +58,7 @@ Phase 1 used a per-VM NAT adapter, which isolates each VM in its own private bub
 - Re-ran the attack. The custom rule fired correctly, proving real detection-engineering work, not just tool usage.
 
 #### Key Commands
-
+![Commands](keycmds2.png)
 
 ### Phase 3 - Analysis & Documentation🔍
 
