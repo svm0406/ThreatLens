@@ -5,11 +5,11 @@ Linux-based mini IDS lab using Suricata &amp; Wireshark to detect and analyze li
 ThreatLens is a hands-on intrusion detection lab built from scratch to develop practical network security skills: packet analysis, signature-based detection, and alert triage. The core day-to-day work of a Tier 1 SOC / network security analyst.
 
 #### The project is split into three phases:
-| Phase | Focus | Status |
-|-------|-------------|--------|
-| 1] Detection Infrastructure | Stand up an isolated Ubuntu sensor VM running Suricata | ✅ Complete |
-| 2] Attack Simulation | Deploy a vulnerable target + attacker VM, generate real attack traffic | ✅ Complete |
-| 3]  Analysis & Documentation | Correlate Suricata alerts with raw packet captures, write findings | ✅ Complete |
+| Phase | Focus |
+|-------|-------------|
+| 1] Detection Infrastructure | Stand up an isolated Ubuntu sensor VM running Suricata |
+| 2] Attack Simulation | Deploy a vulnerable target + attacker VM, generate real attack traffic |
+| 3]  Analysis & Documentation | Correlate Suricata alerts with raw packet captures, write findings | 
 
 ### Phase 1 - Detection Infrastucture🕵️
 **Goal:** One isolated VM with Suricata installed, loaded with a real detection ruleset, and confirmed running as a service.
@@ -24,10 +24,10 @@ ThreatLens is a hands-on intrusion detection lab built from scratch to develop p
 - Validated the configuration and enabled Suricata as a persistent systemd service
 
 #### Verification
-![Verification](Readme_Verificationcarbon.png)
+<img src="Readme_Verificationcarbon.png" alt="Key Commands" width="800">
  
 #### Key Commands
-![Commands](keycommands.png)
+<img src="keycommands.png" alt="Key Commands" width="600">
 
 At the end of Phase 1, Suricata is actively monitoring the sensor's network interface with 52,000+ detection signatures loaded.
 
@@ -58,7 +58,7 @@ Phase 1 used a per-VM NAT adapter, which isolates each VM in its own private bub
 - Re-ran the attack. The custom rule fired correctly, proving real detection-engineering work, not just tool usage.
 
 #### Key Commands
-![Commands](keycmds2.png)
+<img src="keycmds2.png" alt="Key Commands" width="700">
 
 ### Phase 3 - Analysis & Documentation🔍
 **Goal:** Trace specific Suricata alerts back to the exact packets that caused them, using Wireshark. 
@@ -80,6 +80,7 @@ Compiled all three traced cases
   into this documented record, with packet-level evidence for each.
 
 #### Key Commands
+<img src="kycmds3.png" alt="Key Commands" width="700">
 
 ### Project Status
 All three phases are complete. ThreatLens now includes a live IDS sensor, a real(self-generated) attack dataset, a documented detection gap, a custom rule that closes it, and packet-level prooef for every finding. 
