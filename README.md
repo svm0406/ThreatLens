@@ -83,4 +83,17 @@ Compiled all three traced cases
 <img src="kycmds3.png" alt="Key Commands" width="700">
 
 ### Project Status
-All three phases are complete. ThreatLens now includes a live IDS sensor, a real(self-generated) attack dataset, a documented detection gap, a custom rule that closes it, and packet-level prooef for every finding. 
+All three phases are complete. ThreatLens now includes a live IDS sensor, a real(self-generated) attack dataset, a documented detection gap, a custom rule that closes it, and packet-level prooef for every finding.
+
+## Project Information
+
+| Attribute | Details |
+|---|---|
+| Project | ThreatLens |
+| Author | Shravani V Mahale |
+| Version | 1.0.0 |
+| Initial Development | 2026 |
+| Report Date | 11 December 2026 |
+| Repository | https://github.com/svm0406/ThreatLens |
+
+Copyright © 2026 Shravani V Mahale. All rights reserved.
