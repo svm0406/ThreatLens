@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThreatLens — Network Security &amp; SOC Portfolio Project</title>
+<meta name="description" content="A self-built intrusion detection lab: Suricata, a vulnerable target, and a live attacker VM — including the detection gap that was found and the custom rule written to close it.">
+<meta property="og:title" content="ThreatLens — Network Security &amp; SOC Portfolio Project">
+<meta property="og:description" content="Three VMs. One brute-force attack. One alert that didn't exist — until a custom Suricata rule closed the gap.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="nav">
+    <span class="nav__name">ThreatLens</span>
+    <a class="nav__link" href="https://github.com/svm0406/ThreatLens" target="_blank" rel="noopener">GitHub</a>
+  </header>
+
+  <section class="hero">
+    <h1 class="hero__title">Three virtual machines. One brute-force attack. One alert that didn't exist — until I wrote it.</h1>
+    <p class="hero__sub">ThreatLens is a self-built intrusion detection lab: Suricata, a deliberately vulnerable target, and a live attacker, all isolated on one laptop.</p>
+
+    <div class="terminal">
+      <div class="terminal__bar">fast.log</div>
+      <pre class="terminal__body" id="terminalBody"></pre>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <span class="stat__num">52,015</span>
+      <span class="stat__label">rules loaded from the Emerging Threats Open ruleset</span>
+    </div>
+    <div class="stat">
+      <span class="stat__num">3</span>
+      <span class="stat__label">isolated VMs — sensor, target, attacker</span>
+    </div>
+    <div class="stat">
+      <span class="stat__num">2</span>
+      <span class="stat__label">real attacks simulated — recon scan, credential brute-force</span>
+    </div>
+    <div class="stat">
+      <span class="stat__num">1</span>
+      <span class="stat__label">custom detection rule, written from scratch</span>
+    </div>
+  </section>
+
+  <section class="timeline">
+    <h2 class="section__heading">How it was built</h2>
+    <ol class="phases">
+      <li class="phase">
+        <span class="phase__num">01</span>
+        <div>
+          <h3>Detection Infrastructure</h3>
+          <p>Stood up an isolated Ubuntu VM running Suricata, loaded with the full Emerging Threats Open ruleset, running as a live monitored service.</p>
+        </div>
+        <span class="phase__status phase__status--done">Complete</span>
+      </li>
+      <li class="phase">
+        <span class="phase__num">02</span>
+        <div>
+          <h3>Attack Simulation</h3>
+          <p>Built a target and an attacker VM on a shared isolated network, then launched real reconnaissance and brute-force attacks against the target.</p>
+        </div>
+        <span class="phase__status phase__status--done">Complete</span>
+      </li>
+      <li class="phase">
+        <span class="phase__num">03</span>
+        <div>
+          <h3>Analysis &amp; Documentation</h3>
+          <p>Traced every alert back to the exact packets that triggered it in Wireshark, then wrote the findings up as a full report.</p>
+        </div>
+        <span class="phase__status phase__status--done">Complete</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="finding">
+    <h2 class="section__heading">The gap</h2>
+    <p>A brute-force attempt against the target's FTP login succeeded in under two seconds — five password attempts, one correct. Suricata, running 52,000+ detection rules, logged nothing.</p>
+    <p>Default rulesets are built to catch suspicious <em>patterns</em> in a single packet: scan signatures, known bad user-agents, protocol probes. A brute-force only looks wrong because of <em>repetition</em>, and nothing in the stock ruleset was counting.</p>
+
+    <div class="compare">
+      <div class="compare__col">
+        <span class="compare__label">Default ruleset</span>
+        <pre class="code code--muted">$ sudo tail -n 5 /var/log/suricata/fast.log
+
+(no new entries)</pre>
+      </div>
+      <div class="compare__col">
+        <span class="compare__label">With the custom rule added</span>
+        <pre class="code code--alert">[1:1000001:1] CUSTOM FTP Brute
+Force - Repeated Password
+Attempts {TCP}
+10.0.2.5:40704 -> 10.0.2.4:21</pre>
+      </div>
+    </div>
+
+    <p class="finding__note">The fix: a threshold rule watching for three or more FTP password attempts from one source within sixty seconds — six lines of Suricata rule syntax, written, tested, and confirmed against the same attack that slipped through the first time.</p>
+  </section>
+
+  <section class="tools">
+    <h2 class="section__heading">Built with</h2>
+    <p>Suricata, Wireshark, Nmap, Hydra, and VirtualBox — all installed, configured, and debugged from a blank Ubuntu Server install.</p>
+  </section>
+
+  <footer class="footer">
+    <!-- Add a link back to your main portfolio site here if you'd like one -->
+    <a href="https://github.com/svm0406/ThreatLens" target="_blank" rel="noopener">Full write-up, configs, and capture files on GitHub</a>
+  </footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
